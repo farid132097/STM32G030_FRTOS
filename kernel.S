@@ -35,7 +35,7 @@ DEF_KERNEL_VER_MINOR    EQU        0x00000000                        ;set kernel
 DEF_KERNEL_VER_PATCH    EQU        0x00000000                        ;set kernel version patch
 DEF_64MHZ_PLL_ENABLE    EQU        0x00000001                        ;enable/disable PLL 64MHz
 DEF_KER_MAX_THREADS     EQU        0x0000000B                        ;number of maximum threads
-DEF_DBG_GPIO_TICK_EN    EQU        0x00000001                        ;enable/disable gpio toggle
+DEF_DBG_GPIO_TICK_EN    EQU        0x00000000                        ;enable/disable gpio toggle
 DEF_DBG_GPIO_PORT       EQU        0x00000000                        ;value 00-05h,00->A, 01->B..
 DEF_DBG_GPIO_PIN        EQU        0x00000003                        ;pin number, value 00-0fh
 ;;====================================kernel config end======================================;;
@@ -1090,7 +1090,6 @@ Kernel_Timeout_Status_Get
                         SUBS       R0,   R0, R1                      ;deadline - now
                         LSRS       R0,   R0, #31                     ;1 if negative
                         BX         LR                                ;return
-
 ;;==============================kernel timeout status get end================================;; 
 
 
